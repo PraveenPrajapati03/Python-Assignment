@@ -6,14 +6,15 @@ for i in range(T):
     S = input("Enter string:")
     d.update({S:N})
 for k,v in d.items():
-    count=0
-    for i in range(v-4+1):
-        if k[i]=="w":
-            if k[i+1]=="i":
-                if k[i+2]=="s":
-                    if k[i+3]=="h":
-                        count+=1
-    print(count)
+    words={}
+    for i in k:
+        if i in "wish":
+            if i not in words.keys():
+                words[i]=1
+            else:
+                words[i]+=1
+    data=words.values()
+    print(min(data))
 
 # Q2
 s=input("Enter string:")
